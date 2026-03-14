@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Alejandro's Mega - Tu tienda en Honduras</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* ===== RESET Y VARIABLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --azul-profundo: #003366;
+            --azul-brillante: #0066cc;
+            --azul-claro: #4da6ff;
+            --amarillo-intenso: #ffcc00;
+            --amarillo-suave: #ffe066;
+            --blanco: #ffffff;
+            --gris-azulado: #e6f0ff;
+            --sombra-suave: 0 5px 15px rgba(0,51,102,0.1);
+            --sombra-fuerte: 0 10px 25px rgba(0,51,102,0.2);
+        }
+
+        body {
+            background: var(--gris-azulado);
+            color: #333;
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, rgba(0,51,102,0.9), rgba(0,102,204,0.8)), 
+                        url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: scroll;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 20px;
+        }
+
+        .hero-content {
+            text-align: center;
+            width: 100%;
+            max-width: 1200px;
+            animation: fadeInScale 1.2s ease;
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 15vw, 6rem);
+            font-weight: 900;
+            color: var(--amarillo-intenso);
+            text-shadow: 3px 3px 0 var(--azul-profundo),
+                        5px 5px 20px rgba(0,0,0,0.3);
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            line-height: 1.2;
+            word-break: break-word;
+            animation: moverTitulo 3s infinite ease-in-out;
+        }
+
+        @keyframes moverTitulo {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 5vw, 2rem);
+            color: var(--blanco);
+            background: rgba(255,204,0,0.2);
+            backdrop-filter: blur(5px);
+            padding: 12px 20px;
+            border-radius: 50px;
+            display: inline-block;
+            border: 2px solid var(--amarillo-intenso);
+            margin-top: 20px;
+            width: auto;
+            max-width: 90%;
+        }
+
+        /* ===== SECCIONES ===== */
+        .categoria {
+            padding: 40px 15px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .categoria-titulo {
+            font-size: clamp(1.8rem, 8vw, 3rem);
+            color: var(--azul-profundo);
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+            padding: 0 10px 15px;
+            word-break: break-word;
+        }
+
+        .categoria-titulo::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(150px, 50%);
+            height: 4px;
+            background: var(--amarillo-intenso);
+            border-radius: 2px;
+            box-shadow: 0 4px 8px rgba(255,204,0,0.3);
+        }
+
+        /* ===== CONTENEDOR DE PRODUCTOS ===== */
+        .productos-container {
+            position: relative;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 35px;
+            width: 100%;
+        }
+
+        .productos-slider {
+            display: flex;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            gap: 20px;
+            padding: 20px 5px 30px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--amarillo-intenso) var(--gris-azulado);
+            -webkit-overflow-scrolling: touch;
+            scroll-snap-type: x mandatory;
+        }
+
+        .productos-slider::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .productos-slider::-webkit-scrollbar-track {
+            background: var(--gris-azulado);
+            border-radius: 10px;
+        }
+
+        .productos-slider::-webkit-scrollbar-thumb {
+            background: var(--amarillo-intenso);
+            border-radius: 10px;
+        }
+
+        /* ===== TARJETAS DE PRODUCTO CON EFECTOS MEJORADOS ===== */
+        .producto-card {
+            min-width: min(280px, 85vw);
+            height: auto;
+            min-height: 400px;
+            background: var(--blanco);
+            border-radius: 20px;
+            padding: 18px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0,51,102,0.15);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid transparent;
+            cursor: pointer;
+            scroll-snap-align: start;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Efecto de sombra solo abajo */
+        .producto-card::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 5%;
+            width: 90%;
+            height: 20px;
+            background: radial-gradient(ellipse at center, rgba(0,51,102,0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+
+        /* Hover effect */
+        .producto-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--amarillo-intenso);
+            background: linear-gradient(145deg, var(--blanco), #fff9e6);
+            box-shadow: 0 15px 30px rgba(255,204,0,0.2);
+        }
+
+        .producto-card:hover::after {
+            opacity: 1;
+        }
+
+        .producto-card:hover img {
+            border-color: var(--amarillo-intenso);
+            transform: scale(1.05);
+        }
+
+        .producto-card:hover h3 {
+            color: var(--amarillo-intenso);
+        }
+
+        .producto-card:hover .precio {
+            color: var(--azul-brillante);
+            transform: scale(1.05);
+        }
+
+        .producto-card img {
+            width: 100%;
+            height: min(180px, 40vw);
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            border: 3px solid var(--azul-brillante);
+            transition: all 0.4s;
+        }
+
+        .producto-card h3 {
+            color: var(--azul-profundo);
+            font-size: clamp(1rem, 4vw, 1.3rem);
+            margin-bottom: 10px;
+            font-weight: 700;
+            line-height: 1.3;
+            transition: color 0.3s;
+        }
+
+        .precio {
+            font-size: clamp(1.3rem, 5vw, 1.8rem);
+            font-weight: 900;
+            color: var(--azul-brillante);
+            margin-bottom: 15px;
+            transition: all 0.3s;
+        }
+
+        .precio::before {
+            content: 'L.';
+            font-size: 1rem;
+            margin-right: 3px;
+            color: var(--amarillo-intenso);
+        }
+
+        .producto-card .ver-mas {
+            margin-top: auto;
+            background: var(--azul-brillante);
+            color: var(--blanco);
+            border: none;
+            padding: 12px 15px;
+            border-radius: 25px;
+            font-size: clamp(0.9rem, 3vw, 1rem);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            border: 2px solid transparent;
+        }
+
+        .producto-card .ver-mas:hover {
+            background: var(--amarillo-intenso);
+            color: var(--azul-profundo);
+            transform: scale(1.02);
+        }
+
+        /* ===== BOTONES SCROLL AMARILLOS ===== */
+        .scroll-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--amarillo-intenso);
+            border: 2px solid var(--blanco);
+            color: var(--azul-profundo);
+            font-size: 1.3rem;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .scroll-btn:hover {
+            transform: translateY(-50%) scale(1.1);
+            background: var(--blanco);
+            border-color: var(--amarillo-intenso);
+            color: var(--amarillo-intenso);
+            box-shadow: 0 6px 15px rgba(255,204,0,0.4);
+        }
+
+        @media (max-width: 768px) {
+            .scroll-btn {
+                width: 35px;
+                height: 35px;
+                font-size: 1.1rem;
+            }
+            .productos-container {
+                padding: 0 30px;
+            }
+        }
+
+        .scroll-btn.left { left: 0; }
+        .scroll-btn.right { right: 0; }
+
+        /* ===== MODAL MEJORADO ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 51, 102, 0.98);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, var(--blanco), var(--gris-azulado));
+            width: 100%;
+            max-width: 500px;
+            border-radius: 25px;
+            padding: 25px 20px;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            border: 4px solid var(--amarillo-intenso);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        /* ===== GALERÍA ===== */
+        .galeria-empresa {
+            padding: 40px 15px;
+            background: linear-gradient(135deg, var(--azul-profundo), var(--azul-brillante));
+            width: 100%;
+        }
+
+        .galeria-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 10px;
+        }
+
+        .galeria-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            cursor: pointer;
+            aspect-ratio: 16/9;
+            width: 100%;
+            transition: all 0.3s;
+        }
+
+        .galeria-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(255,204,0,0.3);
+        }
+
+        .galeria-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .galeria-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .galeria-item .overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,51,102,0.95));
+            color: var(--blanco);
+            padding: 15px;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+
+        .galeria-item:hover .overlay {
+            transform: translateY(0);
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: linear-gradient(135deg, #001a33, var(--azul-profundo));
+            color: var(--blanco);
+            padding: 40px 20px 20px;
+            width: 100%;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+            gap: 40px 20px;
+        }
+
+        .ubicacion, .redes-sociales {
+            width: 100%;
+        }
+
+        .ubicacion h3, .redes-sociales h3 {
+            color: var(--amarillo-intenso);
+            font-size: clamp(1.5rem, 6vw, 2rem);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .ubicacion p {
+            margin: 12px 0;
+            font-size: clamp(0.95rem, 3vw, 1.1rem);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            word-break: break-word;
+        }
+
+        .ubicacion i {
+            color: var(--amarillo-intenso);
+            width: 25px;
+            font-size: 1.2rem;
+        }
+
+        .mapa-container {
+            margin-top: 20px;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 3px solid var(--amarillo-intenso);
+            width: 100%;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .mapa-container iframe {
+            width: 100%;
+            height: min(250px, 40vh);
+            display: block;
+        }
+
+        /* ===== REDES SOCIALES ACTUALIZADAS (YOUTUBE POR CORREO) ===== */
+        .redes-sociales {
+            text-align: center;
+        }
+
+        .iconos-redes {
+            display: flex;
+            justify-content: center;
+            gap: clamp(10px, 3vw, 20px);
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+
+        .red-social {
+            width: min(60px, 15vw);
+            height: min(60px, 15vw);
+            background: var(--blanco);
+            color: var(--azul-profundo);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(1.3rem, 5vw, 2rem);
+            text-decoration: none;
+            transition: all 0.3s;
+            border: 2px solid var(--amarillo-intenso);
+            box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+        }
+
+        .red-social:hover {
+            transform: translateY(-5px) scale(1.1);
+            background: var(--amarillo-intenso);
+            color: var(--azul-profundo);
+            border-color: var(--blanco);
+            box-shadow: 0 10px 20px rgba(255,204,0,0.4);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid rgba(255,204,0,0.2);
+            font-size: clamp(0.8rem, 3vw, 0.9rem);
+        }
+
+        /* ===== ANIMACIÓN SUAVE PARA EL TEMA ===== */
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes moverTitulo {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+    </style>
+</head>
+<body>
+    <!-- HERO SECTION -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">ALEJANDRO'S MEGA</h1>
+            <p class="hero-subtitle">Tu tienda de confianza en Honduras</p>
+        </div>
+    </header>
+
+    <!-- ELECTRODOMÉSTICOS (15 productos) -->
+    <section class="categoria">
+        <h2 class="categoria-titulo">ELECTRODOMÉSTICOS</h2>
+        <div class="productos-container">
+            <button class="scroll-btn left" onclick="scrollSlider('electro', -300)"><i class="fas fa-chevron-left"></i></button>
+            <div class="productos-slider" id="electro-slider"></div>
+            <button class="scroll-btn right" onclick="scrollSlider('electro', 300)"><i class="fas fa-chevron-right"></i></button>
+        </div>
+    </section>
+
+    <!-- SOFÁS (15 productos) -->
+    <section class="categoria">
+        <h2 class="categoria-titulo">SOFÁS Y SALAS</h2>
+        <div class="productos-container">
+            <button class="scroll-btn left" onclick="scrollSlider('sofas', -300)"><i class="fas fa-chevron-left"></i></button>
+            <div class="productos-slider" id="sofas-slider"></div>
+            <button class="scroll-btn right" onclick="scrollSlider('sofas', 300)"><i class="fas fa-chevron-right"></i></button>
+        </div>
+    </section>
+
+    <!-- COMEDORES (15 productos) -->
+    <section class="categoria">
+        <h2 class="categoria-titulo">COMEDORES</h2>
+        <div class="productos-container">
+            <button class="scroll-btn left" onclick="scrollSlider('comedores', -300)"><i class="fas fa-chevron-left"></i></button>
+            <div class="productos-slider" id="comedores-slider"></div>
+            <button class="scroll-btn right" onclick="scrollSlider('comedores', 300)"><i class="fas fa-chevron-right"></i></button>
+        </div>
+    </section>
+
+    <!-- REFRIGERADORAS (15 productos) -->
+    <section class="categoria">
+        <h2 class="categoria-titulo">REFRIGERADORAS</h2>
+        <div class="productos-container">
+            <button class="scroll-btn left" onclick="scrollSlider('refris', -300)"><i class="fas fa-chevron-left"></i></button>
+            <div class="productos-slider" id="refris-slider"></div>
+            <button class="scroll-btn right" onclick="scrollSlider('refris', 300)"><i class="fas fa-chevron-right"></i></button>
+        </div>
+    </section>
+
+    <!-- MOTOCICLETAS (15 productos) -->
+    <section class="categoria">
+        <h2 class="categoria-titulo">MOTOCICLETAS</h2>
+        <div class="productos-container">
+            <button class="scroll-btn left" onclick="scrollSlider('motos', -300)"><i class="fas fa-chevron-left"></i></button>
+            <div class="productos-slider" id="motos-slider"></div>
+            <button class="scroll-btn right" onclick="scrollSlider('motos', 300)"><i class="fas fa-chevron-right"></i></button>
+        </div>
+    </section>
+
+    <!-- OTROS PRODUCTOS (15 productos) -->
+    <section class="categoria">
+        <h2 class="categoria-titulo">OTROS PRODUCTOS</h2>
+        <div class="productos-container">
+            <button class="scroll-btn left" onclick="scrollSlider('otros', -300)"><i class="fas fa-chevron-left"></i></button>
+            <div class="productos-slider" id="otros-slider"></div>
+            <button class="scroll-btn right" onclick="scrollSlider('otros', 300)"><i class="fas fa-chevron-right"></i></button>
+        </div>
+    </section>
+
+    <!-- GALERÍA EMPRESA -->
+    <section class="galeria-empresa">
+        <h2 class="categoria-titulo">NUESTRA EMPRESA</h2>
+        <div class="galeria-grid" id="galeria"></div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="ubicacion">
+                <h3><i class="fas fa-map-marker-alt"></i> ENCUÉNTRANOS</h3>
+                <p><i class="fas fa-store"></i> Boulevard Morazán, Tegucigalpa, Honduras</p>
+                <p><i class="fas fa-phone"></i> +504 2234-5678</p>
+                <p><i class="fas fa-envelope"></i> info@alejandrosmega.hn</p>
+                <p><i class="fas fa-clock"></i> Lun-Sáb: 8:00 AM - 7:00 PM</p>
+                <div class="mapa-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3869.6748!2d-87.2041!3d14.0823!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8f6f8c3a8f8f8f8f%3A0x8f8f8f8f8f8f8f8f!2sTegucigalpa%2C%20Honduras!5e0!3m2!1ses!2shn!4v1234567890" width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+            <div class="redes-sociales">
+                <h3>SÍGUENOS</h3>
+                <div class="iconos-redes">
+                    <!-- REDES SOCIALES - ACTUALIZA CON TUS ENLACES -->
+                    <a href="https://facebook.com/tupagina" target="_blank" class="red-social"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://instagram.com/tupagina" target="_blank" class="red-social"><i class="fab fa-instagram"></i></a>
+                    <a href="https://wa.me/50422345678" target="_blank" class="red-social"><i class="fab fa-whatsapp"></i></a>
+                    <a href="mailto:info@alejandrosmega.hn" class="red-social"><i class="fas fa-envelope"></i></a>
+                    <a href="https://tiktok.com/@tupagina" target="_blank" class="red-social"><i class="fab fa-tiktok"></i></a>
+                </div>
+                <p>¡Visítanos y descubre las mejores ofertas!</p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>© 2024 Alejandro's Mega - Todos los derechos reservados</p>
+            <p>Honduras | Teléfono: +504 2234-5678</p>
+        </div>
+    </footer>
+
+    <!-- MODAL -->
+    <div class="modal" id="productoModal" onclick="cerrarModalClick(event)">
+        <div class="modal-content">
+            <button class="modal-close" onclick="cerrarModal()"><i class="fas fa-times"></i></button>
+            <img src="" alt="Producto" class="modal-img" id="modalImg">
+            <h2 id="modalTitulo"></h2>
+            <div class="modal-precio" id="modalPrecio"></div>
+            <div class="modal-marca" id="modalMarca"></div>
+            <div class="modal-caracteristicas" id="modalCaracteristicas"></div>
+            <p class="modal-descripcion" id="modalDescripcion"></p>
+        </div>
+    </div>
+
+    <script>
+        // ===== BASE DE DATOS DE PRODUCTOS (15 por categoría) =====
+        const productos = {
+            electro: [
+                { nombre: "Refrigeradora LG 22 pies", precio: 15999, marca: "LG", descripcion: "Tecnología Inverter, No Frost, Dispensador de agua", img: "https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80", caracteristicas: ["20% de ahorro energético", "Sistema No Frost", "Dispensador de agua fría", "Control digital"] },
+                { nombre: "Estufa Mabe 4 quemadores", precio: 8499, marca: "Mabe", descripcion: "Parrillas de acero inoxidable, encendido electrónico", img: "https://images.unsplash.com/photo-1585506942812-e72b29d5f78f?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80", caracteristicas: ["Quemadores de alta eficiencia", "Horno con convección", "Encendido electrónico", "Timer digital"] },
+                { nombre: "Lavadora Whirlpool 18kg", precio: 12999, marca: "Whirlpool", descripcion: "Carga superior, 6 ciclos de lavado", img: "https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80", caracteristicas: ["Tecnología 6th Sense", "Motor Inverter", "Lavado rápido 30 min", "Eco Friendly"] },
+                { nombre: "Microondas Panasonic", precio: 3499, marca: "Panasonic", descripcion: "1.2 pies, sensor de cocción automático", img: "https://images.unsplash.com/photo-1574182245530-967d09b2bcfc?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80", caracteristicas: ["Sensor inverter", "12 programas automáticos", "Pantalla LED", "Descongelado rápido"] },
+                { nombre: "Licuadora Oster", precio: 1899, marca: "Oster", descripcion: "Vaso de vidrio térmico, cuchillas de acero", img: "https://images.unsplash.com/photo-1615366119957-97323c79e8a8?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80", caracteristicas: ["Tecnología Pulverizer", "10 velocidades", "Vaso térmico 1.5L", "Base antideslizante"] },
+                { nombre: "Cafetera Hamilton", precio: 2299, marca: "Hamilton Beach", descripcion: "Programable, 12 tazas", img: "https://images.unsplash.com/photo-1572119865084-43c28581d001?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80", caracteristicas: ["Programable 24 horas", "Jarra de vidrio", "Filtro permanente", "Pausa y sirve"] },
+                { nombre: "Plancha T-fal vapor", precio: 899, marca: "T-fal", descripcion: "Suela de cerámica, golpe de vapor", img: "https://images.unsplash.com/photo-1585503418537-8833133f6f4e?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80", caracteristicas: ["Suela Durilium", "Golpe de vapor", "Anti-goteo", "Auto-limpieza"] },
+                { nombre: "Aspiradora Koblenz", precio: 3799, marca: "Koblenz", descripcion: "1800W, ciclónica", img: "https://images.unsplash.com/photo-1558317374-067fb5f30001?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80", caracteristicas: ["Filtro HEPA", "Regulador de potencia", "Alcance 8m", "Accesorios incluidos"] },
+                { nombre: "Ventilador pedestal", precio: 1299, marca: "Imaco", descripcion: "20 pulgadas, 3 velocidades", img: "https://images.unsplash.com/photo-1585504193661-5c56a7b2b8f3?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80", caracteristicas: ["3 velocidades", "Oscilación automática", "Altura ajustable", "Control remoto"] },
+                { nombre: "Aire acondicionado", precio: 14999, marca: "Mirage", descripcion: "12k BTU, Inverter", img: "https://images.unsplash.com/photo-1585503418537-8833133f6f4e?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80", caracteristicas: ["Tecnología Inverter", "Modo eco", "Filtro de aire", "Control WiFi"] },
+                { nombre: "Freidora de aire", precio: 3899, marca: "Cuisinart", descripcion: "Digital, 8 programas", img: "https://images.unsplash.com/photo-1585504943154-7c4a9b5f5b5a?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80", caracteristicas: ["8 programas", "Rango 80-200°C", "Canasta antiadherente", "Recetario"] },
+                { nombre: "Batidora KitchenAid", precio: 8999, marca: "KitchenAid", descripcion: "5 velocidades, bowl 4.8L", img: "https://images.unsplash.com/photo-1585503418537-8833133f6f4e?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80", caracteristicas: ["Motor 300W", "Incluye accesorios", "10 velocidades", "Diseño clásico"] },
+                { nombre: "Tostador Black", precio: 699, marca: "Black+Decker", descripcion: "2 rendijas", img: "https://images.unsplash.com/photo-1585504193661-5c56a7b2b8f3?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80", caracteristicas: ["7 niveles tostado", "Descongelar", "Bandeja removible", "Auto-centrado"] },
+                { nombre: "Extractor jugos", precio: 2599, marca: "Oster", descripcion: "Extracción en frío", img: "https://images.unsplash.com/photo-1585504193661-5c56a7b2b8f3?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80", caracteristicas: ["Extracción lenta", "Poco ruido", "Fácil limpieza", "Incluye vaso"] },
+                { nombre: "Cocina industrial", precio: 18999, marca: "Whirlpool", descripcion: "6 quemadores", img: "https://images.unsplash.com/photo-1585506942812-e72b29d5f78f?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80", caracteristicas: ["Quemadores profesionales", "Horno grande", "Acero inoxidable", "Encendido eléctrico"] }
+            ],
+            sofas: Array(15).fill().map((_, i) => ({
+                nombre: `Sofá Moderno ${i+1} plazas`,
+                precio: 8999 + (i * 500),
+                marca: "Ashley",
+                descripcion: "Tapiz microfibra, diseño contemporáneo",
+                img: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80",
+                caracteristicas: ["Tapiz antimanchas", "Estructura de madera", "Cojines de espuma", "Garantía 2 años"]
+            })),
+            comedores: Array(15).fill().map((_, i) => ({
+                nombre: `Comedor ${i+1} puestos`,
+                precio: 9999 + (i * 600),
+                marca: "Home Collection",
+                descripcion: "Diseño elegante y resistente",
+                img: "https://images.unsplash.com/photo-1617806118233-18e1de247200?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80",
+                caracteristicas: ["Mesa de vidrio", "Sillas tapizadas", "Base cromada", "Fácil limpieza"]
+            })),
+            refris: Array(15).fill().map((_, i) => ({
+                nombre: `Refrigeradora ${i+1}0 pies`,
+                precio: 12999 + (i * 1000),
+                marca: "Samsung",
+                descripcion: "Tecnología No Frost",
+                img: "https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80",
+                caracteristicas: ["No Frost", "Dispensador de agua", "Luz LED", "Ahorro energía"]
+            })),
+            motos: Array(15).fill().map((_, i) => ({
+                nombre: `Motocicleta ${i+1}00cc`,
+                precio: 25999 + (i * 2000),
+                marca: "Honda",
+                descripcion: "Nueva, 0km, garantía incluida",
+                img: "https://images.unsplash.com/photo-1558981285-6f0c94958bb6?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80",
+                caracteristicas: ["Motor 4 tiempos", "Frenos ABS", "Inyección", "Garantía 2 años"]
+            })),
+            otros: Array(15).fill().map((_, i) => ({
+                nombre: `Smart TV ${i+2}2" 4K`,
+                precio: 14999 + (i * 1000),
+                marca: "Sony",
+                descripcion: "Android TV, HDR, Smart",
+                img: "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80",
+                caracteristicas: ["4K Ultra HD", "HDR10", "Android TV", "Control por voz"]
+            }))
+        };
+
+        // ===== GALERÍA =====
+        const galeriaImagenes = [
+            { img: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80", desc: "Nuestro local principal" },
+            { img: "https://images.unsplash.com/photo-1555529771-835f59fc5efe?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80", desc: "Área de exhibición" },
+            { img: "https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80", desc: "Bodega de productos" },
+            { img: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80", desc: "Nuestro equipo" },
+            { img: "https://images.unsplash.com/photo-1531973576160-7125cd845d78?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80", desc: "Atención al cliente" },
+            { img: "https://images.unsplash.com/photo-1556740738-b6a63e27c4df?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80", desc: "Evento de inauguración" }
+        ];
+
+        // ===== FUNCIÓN PARA CARGAR PRODUCTOS =====
+        function cargarProductos() {
+            for (let categoria in productos) {
+                const slider = document.getElementById(`${categoria}-slider`);
+                if (slider) {
+                    slider.innerHTML = '';
+                    productos[categoria].forEach((producto) => {
+                        const card = document.createElement('div');
+                        card.className = 'producto-card';
+                        card.setAttribute('onclick', `verDetalles(${JSON.stringify(producto).replace(/"/g, '&quot;')})`);
+                        card.innerHTML = `
+                            <img src="${producto.img}" alt="${producto.nombre}" loading="lazy">
+                            <h3>${producto.nombre}</h3>
+                            <div class="precio">${producto.precio.toLocaleString()}</div>
+                            <button class="ver-mas" onclick="event.stopPropagation(); verDetalles(${JSON.stringify(producto).replace(/"/g, '&quot;')})">
+                                <i class="fas fa-info-circle"></i> Ver detalles
+                            </button>
+                        `;
+                        slider.appendChild(card);
+                    });
+                }
+            }
+        }
+
+        // ===== CARGAR GALERÍA =====
+        function cargarGaleria() {
+            const galeria = document.getElementById('galeria');
+            if (galeria) {
+                galeria.innerHTML = '';
+                galeriaImagenes.forEach((item) => {
+                    const div = document.createElement('div');
+                    div.className = 'galeria-item';
+                    div.innerHTML = `
+                        <img src="${item.img}" alt="${item.desc}" loading="lazy">
+                        <div class="overlay">
+                            <p>${item.desc}</p>
+                        </div>
+                    `;
+                    galeria.appendChild(div);
+                });
+            }
+        }
+
+        // ===== FUNCIONES DEL MODAL =====
+        function verDetalles(producto) {
+            document.getElementById('modalImg').src = producto.img;
+            document.getElementById('modalTitulo').textContent = producto.nombre;
+            document.getElementById('modalPrecio').textContent = 'L. ' + producto.precio.toLocaleString();
+            document.getElementById('modalMarca').textContent = `Marca: ${producto.marca}`;
+            
+            const caracteristicasDiv = document.getElementById('modalCaracteristicas');
+            caracteristicasDiv.innerHTML = '<h3>Características:</h3><ul>';
+            producto.caracteristicas.forEach(car => {
+                caracteristicasDiv.innerHTML += `<li>${car}</li>`;
+            });
+            caracteristicasDiv.innerHTML += '</ul>';
+            
+            document.getElementById('modalDescripcion').textContent = producto.descripcion;
+            document.getElementById('productoModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function cerrarModal() {
+            document.getElementById('productoModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function cerrarModalClick(event) {
+            if (event.target === document.getElementById('productoModal')) {
+                cerrarModal();
+            }
+        }
+
+        // ===== SCROLL DE PRODUCTOS =====
+        function scrollSlider(categoria, cantidad) {
+            const slider = document.getElementById(`${categoria}-slider`);
+            if (slider) {
+                slider.scrollBy({ left: cantidad, behavior: 'smooth' });
+            }
+        }
+
+        // ===== INICIALIZACIÓN =====
+        window.onload = function() {
+            cargarProductos();
+            cargarGaleria();
+        };
+    </script>
+</body>
+</html>
